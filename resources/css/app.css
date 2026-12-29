@@ -1,0 +1,156 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+    --color-teal-50: #f0fdfa;
+    --color-teal-600: #0d9488;
+    --color-teal-700: #0f766e;
+    --color-orange-500: #f97316;
+    --color-stone-50: #faf9f6;
+    --color-gray-900: #111827;
+}
+
+@layer base {
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-sans); }
+    h1, h2, h3, .font-display { font-family: var(--font-display); }
+}
+
+@layer components {
+    .nav-link {
+        @apply text-sm font-semibold text-gray-700 transition hover:text-teal-700;
+    }
+    .hero-slide {
+        @apply opacity-0 transition-opacity duration-1000;
+    }
+    .hero-slide.is-active {
+        @apply opacity-100;
+    }
+    .hero-carousel-control {
+        @apply flex h-11 w-11 items-center justify-center rounded-full border border-white/40 bg-black/25 text-white backdrop-blur transition hover:bg-white hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white;
+    }
+    .hero-carousel-dot {
+        @apply h-2.5 w-2.5 rounded-full bg-white/55 transition hover:bg-white;
+    }
+    .hero-carousel-dot.is-active {
+        @apply w-7 bg-white;
+    }
+    .mobile-nav-link {
+        @apply rounded-md px-3 py-3 font-semibold text-gray-800 hover:bg-teal-50 hover:text-teal-700;
+    }
+    .section-kicker {
+        @apply mb-3 text-xs font-bold uppercase tracking-[0.22em] text-orange-500;
+    }
+    .section-title {
+        @apply font-display text-4xl leading-tight text-gray-900 sm:text-5xl;
+    }
+    .pillar-card {
+        @apply rounded-2xl border border-gray-100 bg-white p-8 shadow-[0_12px_40px_rgba(17,24,39,.06)] transition hover:-translate-y-1 hover:border-teal-100;
+    }
+    .pillar-card h3 {
+        @apply mt-6 text-2xl leading-snug text-gray-900;
+    }
+    .pillar-card p {
+        @apply mt-4 leading-7 text-gray-600;
+    }
+    .icon-box {
+        @apply flex h-14 w-14 items-center justify-center rounded-full bg-teal-50 text-teal-700;
+    }
+    .ecosystem-node {
+        @apply absolute flex items-center gap-3 rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-sm shadow-lg backdrop-blur;
+    }
+    .ecosystem-main { left: 50%; top: 48%; transform: translate(-50%, -50%); }
+    .ecosystem-school { left: 8%; top: 12%; }
+    .ecosystem-gym { right: 8%; top: 12%; }
+    .ecosystem-community { left: 5%; bottom: 12%; }
+    .ecosystem-art { right: 5%; bottom: 12%; }
+    .impact-stat {
+        @apply flex min-h-48 flex-col justify-end bg-teal-700 p-7;
+    }
+    .impact-stat strong {
+        @apply font-display text-5xl;
+    }
+    .impact-stat span {
+        @apply mt-3 max-w-[13rem] text-sm leading-6 text-teal-50;
+    }
+    .story-card {
+        @apply overflow-hidden rounded-2xl border border-gray-100 bg-white p-3 shadow-[0_12px_40px_rgba(17,24,39,.05)];
+    }
+    .story-image {
+        @apply flex h-48 items-center justify-center rounded-xl text-white;
+    }
+    .story-image svg { @apply h-14 w-14 opacity-80; }
+    .story-card .story-date {
+        @apply mt-5 px-3 text-xs font-bold uppercase tracking-wider text-orange-500;
+    }
+    .story-card h3 {
+        @apply mt-2 px-3 text-2xl leading-snug;
+    }
+    .story-card > p:last-child {
+        @apply mt-3 px-3 pb-4 leading-7 text-gray-600;
+    }
+    .team-card {
+        @apply rounded-2xl bg-white p-8 text-center shadow-[0_12px_40px_rgba(17,24,39,.05)];
+    }
+    .team-card h3 {
+        @apply mt-6 text-2xl;
+    }
+    .team-card p {
+        @apply mt-2 leading-7 text-gray-600;
+    }
+    .value-card {
+        @apply flex gap-5 rounded-2xl border border-gray-100 p-7;
+    }
+    .value-card h3 {
+        @apply text-2xl;
+    }
+    .value-card p {
+        @apply mt-3 leading-7 text-gray-600;
+    }
+    .form-label {
+        @apply mb-2 block text-sm font-bold text-gray-800;
+    }
+    .form-input {
+        @apply w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-teal-600 focus:ring-2 focus:ring-teal-100;
+    }
+    .form-input.invalid {
+        @apply border-red-500 ring-2 ring-red-100;
+    }
+}
+
+.site-header--hero:not(.is-scrolled) .site-header-brand-name,
+.site-header--hero:not(.is-scrolled) .site-header-tagline,
+.site-header--hero:not(.is-scrolled) .site-header-nav-link,
+.site-header--hero:not(.is-scrolled) .site-header-language a,
+.site-header--hero:not(.is-scrolled) .site-header-language-divider,
+.site-header--hero:not(.is-scrolled) .site-header-menu-toggle {
+    color: #fff;
+}
+
+.site-header--hero.is-scrolled {
+    border-bottom-color: rgb(255 255 255 / 50%);
+    background-color: rgb(255 255 255 / 75%);
+    box-shadow: 0 1px 3px rgb(0 0 0 / 10%), 0 1px 2px -1px rgb(0 0 0 / 10%);
+    color: #111827;
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+}
+
+.site-header--hero.is-scrolled .site-header-brand-name,
+.site-header--hero.is-scrolled .site-header-menu-toggle {
+    color: #111827;
+}
+
+.site-header--hero.is-scrolled .site-header-tagline {
+    color: #0f766e;
+}
+
+.site-header--hero.is-scrolled .site-header-nav-link,
+.site-header--hero.is-scrolled .site-header-language a {
+    color: #374151;
+}
